@@ -1,7 +1,7 @@
 {
   "_meta": {"purpose":"Real job titles found in North American asset-based truckload, intermodal, brokerage and dedicated-fleet operations.","version":"1.0.0"},
   "roles": [
-    {"title":"Driver Manager","domain":"Dispatch & Driver Operations","note":"J.B. Hunt / Schneider term for the fleet manager who owns a book of 40-50 drivers"},
+    {"title":"Driver Manager","domain":"Dispatch & Driver Operations","note":"Alpha / Alpha Secondary Carrier term for the fleet manager who owns a book of 40-50 drivers"},
     {"title":"Fleet Manager","domain":"Dispatch & Driver Operations"},
     {"title":"Load Planner","domain":"Network & Load Planning"},
     {"title":"Dispatcher","domain":"Dispatch & Driver Operations"},

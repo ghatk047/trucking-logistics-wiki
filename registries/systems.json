@@ -2,11 +2,11 @@
   "_meta": {
     "purpose": "Authoritative list of real, verifiable systems used in North American trucking and logistics. Generated content is validated against this file; anything outside it is flagged as a possible hallucination.",
     "version": "1.0.0",
-    "primary_archetype": "J.B. Hunt Transport Services, Inc. (NASDAQ: JBHT)",
-    "secondary_archetype": "Schneider National, Inc. (NYSE: SNDR)"
+    "primary_archetype": "Alpha Transport Services, Inc. (NASDAQ: Alpha)",
+    "secondary_archetype": "Alpha Secondary Carrier, Inc. (NYSE: SNDR)"
   },
   "systems": [
-    {"id":"jbhunt360","name":"J.B. Hunt 360","vendor":"J.B. Hunt Transport Services","category":"Digital Freight Platform","note":"Proprietary multimodal marketplace and shipper/carrier portal; J.B. Hunt 360box drop-trailer product"},
+    {"id":"Alpha 360","name":"Alpha 360","vendor":"Alpha Transport Services","category":"Digital Freight Platform","note":"Proprietary multimodal marketplace and shipper/carrier portal; Alpha 360box drop-trailer product"},
     {"id":"mcleod","name":"McLeod LoadMaster","vendor":"McLeod Software","category":"TMS","note":"Asset-based carrier TMS; PowerBroker is the brokerage edition"},
     {"id":"mcleod-powerbroker","name":"McLeod PowerBroker","vendor":"McLeod Software","category":"TMS - Brokerage"},
     {"id":"oracle-otm","name":"Oracle Transportation Management","vendor":"Oracle","category":"TMS","note":"Shipper-side OTM Cloud"},
@@ -23,8 +23,8 @@
     {"id":"platform-science","name":"Platform Science","vendor":"Platform Science","category":"ELD / In-Cab Platform"},
     {"id":"dat","name":"DAT One","vendor":"DAT Freight & Analytics","category":"Load Board / Rate Index","note":"DAT RateView, DAT iQ, DAT Power"},
     {"id":"truckstop","name":"Truckstop.com","vendor":"Truckstop","category":"Load Board / Rate Index","note":"Truckstop Load Board, RMIS carrier onboarding"},
-    {"id":"convoy-platform","name":"Uber Freight","vendor":"Uber Freight","category":"Digital Freight Broker"},
-    {"id":"chrobinson-navisphere","name":"Navisphere","vendor":"C.H. Robinson","category":"Digital Freight Platform"},
+    {"id":"convoy-platform","name":"Alpha Ride Freight","vendor":"Alpha Ride Freight","category":"Digital Freight Broker"},
+    {"id":"chrobinson-navisphere","name":"Navisphere","vendor":"Alpha Broker","category":"Digital Freight Platform"},
     {"id":"comdata","name":"Comdata","vendor":"FLEETCOR / Corpay","category":"Fuel Card / Settlement","note":"Comchek express codes, fuel card network"},
     {"id":"efs-wex","name":"EFS / WEX Fleet","vendor":"WEX Inc.","category":"Fuel Card / Settlement"},
     {"id":"triumph","name":"Triumph Financial (TriumphPay)","vendor":"Triumph Financial","category":"Carrier Payment / Factoring"},
@@ -63,10 +63,10 @@
     {"id":"rand-mcnally","name":"Rand McNally IntelliRoute","vendor":"Rand McNally","category":"Routing / Mileage"},
     {"id":"paragon","name":"Aptean Routing & Scheduling","vendor":"Aptean","category":"Route Optimization","note":"Formerly Paragon Software Systems"},
     {"id":"descartes-route","name":"Descartes Route Planner","vendor":"Descartes Systems Group","category":"Route Optimization"},
-    {"id":"bnsf-ramp","name":"BNSF Railway Ramp Systems","vendor":"BNSF Railway","category":"Rail Interchange","note":"J.B. Hunt's primary western intermodal rail partner"},
-    {"id":"nscorp","name":"Norfolk Southern AccessNS","vendor":"Norfolk Southern","category":"Rail Interchange","note":"Eastern intermodal rail partner"},
-    {"id":"csx-shipcsx","name":"ShipCSX","vendor":"CSX Transportation","category":"Rail Interchange"},
-    {"id":"up-rail","name":"Union Pacific MyUPRR","vendor":"Union Pacific Railroad","category":"Rail Interchange","note":"Schneider intermodal rail partner"},
+    {"id":"alpha-west-rail-ramp","name":"Alpha West Rail Railway Ramp Systems","vendor":"Alpha West Rail Railway","category":"Rail Interchange","note":"Alpha's primary western intermodal rail partner"},
+    {"id":"nscorp","name":"Alpha South Rail AccessNS","vendor":"Alpha South Rail","category":"Rail Interchange","note":"Eastern intermodal rail partner"},
+    {"id":"alpha-east-rail-shipcsx","name":"ShipCSX","vendor":"Alpha East Rail Transportation","category":"Rail Interchange"},
+    {"id":"up-rail","name":"Alpha MyAlpha","vendor":"Alpha Railroad","category":"Rail Interchange","note":"Alpha Secondary Carrier intermodal rail partner"},
     {"id":"railinc","name":"Railinc","vendor":"Railinc Corporation","category":"Rail Data / Equipment Registry","note":"UMLER equipment registry, Car Repair Billing, EDI 404/322"},
     {"id":"ocean-insights","name":"Terminal49","vendor":"Terminal49","category":"Container Tracking"},
     {"id":"emodal","name":"eModal","vendor":"Advent eModal","category":"Port / Terminal Appointment"},
@@ -91,6 +91,6 @@
     {"id":"loadsmart","name":"Loadsmart","vendor":"Loadsmart","category":"Digital Freight Broker"},
     {"id":"emerge","name":"Emerge","vendor":"Emerge","category":"Freight Procurement / RFP"},
     {"id":"sleeved-rfp","name":"Sleek Technologies","vendor":"Sleek Technologies","category":"Freight Procurement"},
-    {"id":"transplace","name":"Uber Freight Managed Transportation","vendor":"Uber Freight","category":"4PL / Managed Transportation","note":"Absorbed Transplace in 2022"}
+    {"id":"transplace","name":"Alpha Ride Freight Managed Transportation","vendor":"Alpha Ride Freight","category":"4PL / Managed Transportation","note":"Absorbed Transplace in 2022"}
   ]
 }

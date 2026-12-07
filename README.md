@@ -1,10 +1,10 @@
 # Trucking & Logistics Process Wiki
 
 End-to-end business process reference for North American trucking and logistics, modelled on
-**J.B. Hunt Transport Services, Inc.** (NASDAQ: JBHT) across all five segments — JBI Intermodal,
-DCS Dedicated Contract Services, ICS brokerage on the J.B. Hunt 360 platform, FMS Final Mile
-Services and JBT Truckload — with **Schneider National** as a secondary reference point for
-things J.B. Hunt's model doesn't cover well (company driving academies, Power Only brokerage,
+**Alpha Transport Services, Inc.** (NASDAQ: Alpha) across all five segments — Alpha Intermodal Intermodal,
+DCS Dedicated Contract Services, ICS brokerage on the Alpha 360 platform, FMS Final Mile
+Services and Alpha Truckload Truckload — with **Alpha Secondary Carrier** as a secondary reference point for
+things Alpha's model doesn't cover well (company driving academies, Power Only brokerage,
 battery-electric Class 8 deployment).
 
 **Live site → [ghatk047.github.io/trucking-logistics-wiki](https://ghatk047.github.io/trucking-logistics-wiki/)**
@@ -288,11 +288,11 @@ Five JSON files of real, verifiable entities. Generated content is validated aga
 
 | File | Count | Contents |
 |---|---|---|
-| `systems.json` | 92 | Real TMS (McLeod, Oracle OTM, Trimble TMW, MercuryGate), ELD/telematics (Samsara, Motive, Omnitracs, PeopleNet, Geotab), load boards (DAT One, Truckstop.com), fuel/settlement (Comdata, EFS/WEX, TriumphPay), maintenance (Decisiv, Fleetio, Trimble TMT), visibility (project44, FourKites, MacroPoint), rail (BNSF, NS, CSX, UP, Railinc), regulatory systems (FMCSA Clearinghouse, SAFER/SMS, PSP), plus J.B. Hunt 360 |
+| `systems.json` | 92 | Real TMS (McLeod, Oracle OTM, Trimble TMW, MercuryGate), ELD/telematics (Samsara, Motive, Omnitracs, PeopleNet, Geotab), load boards (DAT One, Truckstop.com), fuel/settlement (Comdata, EFS/WEX, TriumphPay), maintenance (Decisiv, Fleetio, Trimble TMT), visibility (project44, FourKites, MacroPoint), rail (Alpha West Rail, NS, Alpha East Rail, UP, Railinc), regulatory systems (FMCSA Clearinghouse, SAFER/SMS, PSP), plus Alpha 360 |
 | `regulations.json` | 63 | Real citations with titles: 49 CFR Parts 40, 382, 383, 385, 387, 390–399, the ELD mandate at 395.8, HOS at 395.3, DQ files at 391.51, DVIR at 396.11, annual inspection at 396.17, broker rules at Part 371, Carmack at 49 USC 14706, plus IFTA, IRP, UCR, CSA/SMS, CARB, OSHA, EPA SmartWay, ASC 606/842, NMFC, AAR, UIIA |
 | `roles.json` | 78 | Real job titles by domain — Driver Manager, Load Planner, Ramp Operations Manager, Carrier Sales Representative, Designated Employer Representative, Medical Review Officer, Shop Foreman, Settlement Clerk |
 | `kpis.json` | 67 | Standard metrics with representative industry target ranges — operating ratio, revenue per loaded mile, empty mile %, driver turnover, CSA BASIC percentile, PM compliance, box turns/year, detention hours/load |
-| `facts.json` | 24 facts | J.B. Hunt segment structure, Schneider reference notes, and hard regulatory numbers (80,000 lb GVW, 11-hour drive, 14-hour window, 34-hour restart, $750k liability minimum, $75k broker bond) |
+| `facts.json` | 24 facts | Alpha segment structure, Alpha Secondary Carrier reference notes, and hard regulatory numbers (80,000 lb GVW, 11-hour drive, 14-hour window, 34-hour restart, $750k liability minimum, $75k broker bond) |
 
 Each entry carries `category` and often a `note` explaining what it actually is. The `category`
 field is what makes domain-scoped prompting possible — see [Defect 9](#defect-9--prompt-anchoring-the-big-one).
@@ -469,7 +469,7 @@ with three names taking 187 of ~237 mentions.
 
 1. The system prompt injected `SYSTEM_NAMES[:44]` — the first 44 registry entries **in file
    order** — into *every* domain's prompt.
-2. The `JSON_SHAPE` example literally read `"systems": ["McLeod LoadMaster", "Samsara", "J.B. Hunt 360"]`.
+2. The `JSON_SHAPE` example literally read `"systems": ["McLeod LoadMaster", "Samsara", "Alpha 360"]`.
 
 The model did exactly what it was shown.
 
@@ -493,7 +493,7 @@ The model did exactly what it was shown.
 Resulting shape examples, one per domain — this is what "correct" looks like:
 
 ```
-NP: PC*MILER, Rand McNally IntelliRoute      IM: BNSF Ramp Systems, NS AccessNS
+NP: PC*MILER, Rand McNally IntelliRoute      IM: Alpha West Rail Ramp Systems, NS AccessNS
 DO: Samsara, Motive                          BK: McLeod PowerBroker, DAT One
 MX: Fleetio, Trimble TMT                     SC: FMCSA Clearinghouse, SAFER/SMS
 DR: Tenstreet, DriverReach                   FN: Comdata, EFS / WEX Fleet
@@ -516,7 +516,7 @@ different kinds of thing into one field:
 |---|---|---|
 | `49 CFR Part 395`, `49 CFR 396`, `ELD mandate (49 CFR 395.8)` | regulation | 4 |
 | `Driver vehicle inspection report (DVIR)`, `Bill of Lading` | document | 4 |
-| `Schneider National Academy` | a business unit, not software | 1 |
+| `Alpha Secondary Carrier Academy` | a business unit, not software | 1 |
 | `Network Design Specialist`, `Network Designer` | job titles missing from the roles registry | 2 |
 | `Microsoft Teams`, `Email System`, `SMS Gateway` | real/generic tools missing from a domain-specific registry | 3 |
 
@@ -629,7 +629,7 @@ gh api "repos/OWNER/REPO/git/trees/main?recursive=1" --jq '.tree[].path' \
 | `TL-NP-FC-06` | Never generated — the batch was 21, the domain has 22. |
 | EA-02 … EA-10 | Not yet generated. |
 | Label-stash protection | **Not yet exercised live.** No generated diagram has placed a *decimal* citation (`395.8`) inside a Mermaid node label. Covered by 5 synthetic self-test cases and 0 mangled forms across all diagrams, but the real-world hit is still pending. It will come in the **Safety & DOT Compliance** domain, which cites `382.301`, `395.8` and `396.11` constantly — verify it explicitly there rather than assuming synthetic coverage carries. |
-| `J.B. Hunt 360` frequency | 215 of ~430 system mentions in the NP domain. Defensible for the flagship platform in a J.B. Hunt-modelled wiki, but worth re-checking once a domain where it is *less* central (e.g. MX, SC) has been generated. |
+| `Alpha 360` frequency | 215 of ~430 system mentions in the NP domain. Defensible for the flagship platform in an Alpha-modelled wiki, but worth re-checking once a domain where it is *less* central (e.g. MX, SC) has been generated. |
 
 ---
 
